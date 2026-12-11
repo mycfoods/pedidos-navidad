@@ -653,33 +653,6 @@
             margin-left: auto;
         }
 
-        /* Ticket Imprimible */
-        .ticket-print-area {
-            display: none;
-        }
-
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            .ticket-print-area, .ticket-print-area * {
-                visibility: visible;
-            }
-            .ticket-print-area {
-                display: block;
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 80mm;
-                padding: 8px;
-                background: #fff;
-                color: #000;
-                font-family: 'Courier New', monospace;
-                font-size: 13px;
-                line-height: 1.45;
-            }
-        }
-
         @media (max-width: 920px) {
             .pos-layout {
                 grid-template-columns: 1fr;
@@ -803,9 +776,6 @@
     <div id="lista-pendientes"></div>
 </section>
 
-<!-- ÁREA DE IMPRESIÓN DE TICKET -->
-<div id="ticket-print-area" class="ticket-print-area"></div>
-
 <script>
 const STORAGE_KEY = "mycfoods_navidad_pedidos_v1";
 const CAT_MANUAL = "__manual__";
@@ -854,6 +824,7 @@ let carrito = [];
 let categoriaActiva = MENU_NAVIDENO[0].categoria;
 let filtroPendientes = "todos";
 let productosVistaActual = [];
+let impresionEnCurso = false;
 
 function formatoPesos(num) {
     return "$" + Math.round(Number(num) || 0).toLocaleString("es-AR");
@@ -865,6 +836,22 @@ function escaparHtml(str) {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+}
+
+function limpiarAcentos(str) {
+    return String(str || "")
+        .replace(/á/g, "a")
+        .replace(/é/g, "e")
+        .replace(/í/g, "i")
+        .replace(/ó/g, "o")
+        .replace(/ú/g, "u")
+        .replace(/ñ/g, "n")
+        .replace(/Á/g, "A")
+        .replace(/É/g, "E")
+        .replace(/Í/g, "I")
+        .replace(/Ó/g, "O")
+        .replace(/Ú/g, "U")
+        .replace(/Ñ/g, "N");
 }
 
 function cargarPedidos() {
@@ -1079,6 +1066,8 @@ function actualizarResumenComanda() {
 }
 
 function guardarEImprimirPedido() {
+    if (impresionEnCurso) return;
+
     const cliente = (document.getElementById("cliente-nombre").value || "").trim();
     const fechaEntrega = (document.getElementById("fecha-entrega").value || "").trim() || "23/12";
     const horaRetiro = (document.getElementById("hora-retiro").value || "").trim();
@@ -1112,8 +1101,11 @@ function guardarEImprimirPedido() {
     pedidos.unshift(nuevoPedido);
     guardarPedidos(pedidos);
 
-    imprimirTicketPedido(nuevoPedido);
-    vaciarComanda();
+    impresionEnCurso = true;
+    imprimirTicketPedido(nuevoPedido, function() {
+        impresionEnCurso = false;
+        vaciarComanda();
+    });
 }
 
 function setFiltroPendientes(filtro) {
@@ -1226,23 +1218,133 @@ function reimprimirPorId(id) {
     if (pedido) imprimirTicketPedido(pedido);
 }
 
-function imprimirTicketPedido(p) {
+function imprimirTicketPedido(p, alTerminar) {
     const saldo = Math.max(0, p.total - p.pagado);
     const retiroTexto = `${p.fechaEntrega}${p.horaRetiro ? " " + p.horaRetiro : ""}`;
-    const ticketEl = document.getElementById("ticket-print-area");
 
-    ticketEl.innerHTML = `
-        <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">${escaparHtml(p.cliente)}</div>
-        ${p.items.map(it => `
-            <div>${it.cantidad} ${escaparHtml(it.formato)} ${escaparHtml(it.nombre)}</div>
-        `).join("")}
-        <br>
-        <div>Pago ${formatoPesos(p.pagado)}</div>
-        <div>Resta pagar ${formatoPesos(saldo)}</div>
-        <div>Retira ${escaparHtml(retiroTexto)}</div>
-    `;
+    let productosTexto = "";
+    p.items.forEach(function(it) {
+        const subtotal = it.precio * it.cantidad;
+        const nombreLimpio = limpiarAcentos(it.nombre);
+        const formatoLimpio = limpiarAcentos(it.formato);
+        productosTexto += `${it.cantidad} x ${nombreLimpio} (${formatoLimpio})    ${formatoPesos(subtotal)}\n`;
+    });
 
-    window.print();
+    const textoTicket = `
+     MYCFOODS
+    MENU NAVIDENO
+--------------------------------
+CLIENTE: ${limpiarAcentos(p.cliente).toUpperCase()}
+--------------------------------
+${productosTexto}--------------------------------
+TOTAL:       ${formatoPesos(p.total)}
+PAGO:        ${formatoPesos(p.pagado)}
+RESTA PAGAR: ${formatoPesos(saldo)}
+RETIRA:      ${limpiarAcentos(retiroTexto).toUpperCase()}
+--------------------------------
+     MYCFOODS
+
+
+`;
+
+    imprimirTicketEnVentana(textoTicket, alTerminar);
+}
+
+function imprimirTicketEnVentana(textoTicket, alTerminar) {
+    const ventana = window.open("", "_blank", "width=400,height=600");
+
+    if (!ventana) {
+        alert("El navegador bloqueó la ventana de impresión.");
+        if (alTerminar) alTerminar();
+        return;
+    }
+
+    ventana.document.open();
+    ventana.document.write(`
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket MYCFOODS</title>
+
+    <style>
+        @page {
+            size: 80mm auto;
+            margin: 0;
+        }
+
+        html,
+        body {
+            width: 80mm;
+            margin: 0;
+            padding: 0;
+            background: #ffffff;
+        }
+
+        body {
+            padding: 2mm 3mm;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 1.25;
+            color: #000000;
+            text-align: left;
+        }
+
+        .ticket-container {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            text-align: left;
+        }
+
+        @media print {
+            html,
+            body {
+                width: 80mm;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                padding: 2mm 3mm;
+                text-align: left;
+            }
+
+            .ticket-container {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ticket-container">${textoTicket}</div>
+</body>
+</html>`);
+    ventana.document.close();
+
+    setTimeout(function() {
+        try {
+            ventana.focus();
+            ventana.print();
+        } catch (error) {
+            console.error("Error de impresión:", error);
+        }
+
+        setTimeout(function() {
+            try {
+                ventana.close();
+            } catch (e) {}
+
+            if (alTerminar) alTerminar();
+        }, 1200);
+    }, 300);
 }
 
 // Inicialización
