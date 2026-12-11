@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYCFOODS · Menú Navideño</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0e1311;
+            --bg-card: #161e1a;
+            --bg-card-2: #1d2823;
+            --border-color: #2a3a32;
+            --text-white: #f4f7f5;
+            --text-gray: #9fb0a7;
+            --accent: #d4a84f;
+            --accent-hover: #e3bc68;
+            --danger: #d9534f;
+            --success: #38b778;
+            --font-main: 'Montserrat', sans-serif;
+            --transition: all 0.18s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            line-height: 1.4;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(14, 19, 17, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 60px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-tab-btn {
+            background: var(--bg-card);
+            color: var(--text-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+
+        .nav-tab-btn.active {
+            background: var(--accent);
+            color: var(--bg-main);
+            border-color: var(--accent);
+        }
+
+        .badge-count {
+            background: var(--bg-main);
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+
+        .nav-tab-btn.active .badge-count {
+            background: var(--bg-main);
+            color: var(--accent);
+        }
+
+        /* Header */
+        .section-header {
+            text-align: center;
+            padding: 24px 0 16px;
+        }
+
+        .sub-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .section-header h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* Layout Pedidos */
+        .pos-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 390px;
+            gap: 20px;
+            align-items: start;
+            padding-bottom: 48px;
+        }
+
+        .tabs-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            border-radius: 18px;
+            background: var(--bg-card);
+            color: var(--text-gray);
+            border: 1px solid var(--border-color);
+            font-family: var(--font-main);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-white);
+        }
+
+        .tab-btn.active-cat {
+            background: var(--accent);
+            color: var(--bg-main);
+            border-color: var(--accent);
+        }
+
+        .tab-btn.tab-manual {
+            border-style: dashed;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 11px;
+        }
+
+        .menu-item-btn {
+            position: relative;
+            background: var(--bg-card);
+            color: var(--text-white);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            padding: 13px 10px;
+            min-height: 86px;
+            font-family: var(--font-main);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-align: center;
+            user-select: none;
+        }
+
+        .menu-item-btn:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-2);
+        }
+
+        .menu-item-btn.just-added {
+            background: var(--accent);
+            color: var(--bg-main);
+            border-color: var(--accent);
+            transform: scale(0.97);
+        }
+
+        .menu-item-name {
+            font-size: 0.86rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .menu-item-format {
+            font-size: 0.72rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .menu-item-btn.just-added .menu-item-format,
+        .menu-item-btn.just-added .menu-item-price {
+            color: var(--bg-main);
+        }
+
+        .menu-item-price {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--text-white);
+        }
+
+        .menu-item-badge {
+            position: absolute;
+            top: -7px;
+            right: -6px;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 11px;
+            background: var(--accent);
+            color: var(--bg-main);
+            font-size: 0.74rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 2px var(--bg-main);
+        }
+
+        .menu-item-badge[hidden] {
+            display: none;
+        }
+
+        /* Caja ítem manual */
+        .manual-box {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .manual-title {
+            width: 100%;
+            font-size: 0.82rem;
+            color: var(--text-gray);
+        }
+
+        .manual-box input {
+            flex: 1 1 180px;
+            min-width: 0;
+            padding: 11px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+        }
+
+        .manual-box input#manual-price {
+            flex: 0 1 150px;
+            font-weight: 700;
+        }
+
+        .manual-btn {
+            flex: 1 1 100%;
+            background: var(--accent);
+            color: var(--bg-main);
+            border: none;
+            border-radius: 7px;
+            padding: 12px;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .manual-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Columna Carrito / Comanda */
+        .cart-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            position: sticky;
+            top: 76px;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 240px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+            padding-right: 4px;
+        }
+
+        .empty-msg {
+            color: var(--text-gray);
+            font-size: 0.84rem;
+            text-align: center;
+            padding: 14px 6px;
+        }
+
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+
+        .cart-item-info strong {
+            display: block;
+            font-size: 0.82rem;
+        }
+
+        .cart-item-info span {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-qty {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card-2);
+            color: var(--text-white);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-qty:hover {
+            border-color: var(--accent);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.74rem;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            font-size: 0.84rem;
+        }
+
+        .summary-box {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+        }
+
+        .summary-line.saldo {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .summary-line.pagado-ok {
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: var(--font-main);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--accent);
+            color: var(--bg-main);
+            border: none;
+            border-radius: 8px;
+            padding: 11px 14px;
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Vista Pendientes */
+        .pendientes-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            padding-bottom: 56px;
+        }
+
+        .pendientes-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pedido-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .pedido-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .pedido-cliente {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .pedido-meta {
+            font-size: 0.82rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .estado-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .estado-pendiente {
+            background: rgba(212, 168, 79, 0.16);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .estado-saldado {
+            background: rgba(56, 183, 120, 0.16);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .pedido-items {
+            list-style: none;
+            font-size: 0.86rem;
+            margin-bottom: 12px;
+        }
+
+        .pedido-items li {
+            padding: 3px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .pedido-finanzas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: var(--bg-main);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+        }
+
+        .pedido-finanzas div span {
+            display: block;
+            color: var(--text-gray);
+            font-size: 0.72rem;
+        }
+
+        .pedido-finanzas div strong {
+            font-size: 0.95rem;
+        }
+
+        .abono-form {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .abono-form input {
+            width: 150px;
+            padding: 9px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .btn-abonar {
+            background: var(--success);
+            color: #09130d;
+            border: none;
+            border-radius: 7px;
+            padding: 9px 14px;
+            font-family: var(--font-main);
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-print {
+            background: var(--bg-card-2);
+            color: var(--text-white);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            padding: 9px 12px;
+            font-family: var(--font-main);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-print:hover {
+            border-color: var(--accent);
+        }
+
+        .btn-delete {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid rgba(217, 83, 79, 0.4);
+            border-radius: 7px;
+            padding: 9px 11px;
+            font-family: var(--font-main);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        /* Ticket Imprimible */
+        .ticket-print-area {
+            display: none;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .ticket-print-area, .ticket-print-area * {
+                visibility: visible;
+            }
+            .ticket-print-area {
+                display: block;
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 80mm;
+                padding: 8px;
+                background: #fff;
+                color: #000;
+                font-family: 'Courier New', monospace;
+                font-size: 13px;
+                line-height: 1.45;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .pos-layout {
+                grid-template-columns: 1fr;
+            }
+            .cart-box {
+                position: static;
+            }
+            .pedido-finanzas {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container logo-container">
+        <a href="#pedidos" class="logo" onclick="cambiarVista('pedidos'); return false;">
+            <i class="fa-solid fa-utensils"></i> MYC<span>FOODS</span> · NAVIDAD
+        </a>
+        <div class="nav-tabs">
+            <button type="button" class="nav-tab-btn active" id="tab-btn-pedidos" onclick="cambiarVista('pedidos')">
+                <i class="fa-solid fa-plus-circle"></i> Pedidos
+            </button>
+            <button type="button" class="nav-tab-btn" id="tab-btn-pendientes" onclick="cambiarVista('pendientes')">
+                <i class="fa-solid fa-clock-rotate-left"></i> Pendientes
+                <span class="badge-count" id="badge-pendientes">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- VISTA 1: CARGA DE PEDIDOS -->
+<main id="vista-pedidos" class="container">
+    <div class="section-header">
+        <span class="sub-title">ESPECIAL FIESTAS · SABORES PARA COMPARTIR</span>
+        <h2>Menú Navideño</h2>
+        <p>Tocá cada ítem para sumar de a 1 · Precios por presentación separados</p>
+    </div>
+
+    <div class="pos-layout">
+        <div>
+            <div class="tabs-header" id="tabs-categorias"></div>
+            <div class="menu-grid" id="grid-productos"></div>
+        </div>
+
+        <aside class="cart-box">
+            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">
+                <i class="fa-solid fa-receipt" style="color:var(--accent);"></i> Comanda / Pedido
+            </h3>
+
+            <div class="cart-items-list" id="cart-items">
+                <p class="empty-msg">Todavía no cargaste productos.</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group full">
+                    <label for="cliente-nombre">Cliente *</label>
+                    <input type="text" id="cliente-nombre" placeholder="Ej: Luciano">
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha-entrega">Día de entrega *</label>
+                    <input type="text" id="fecha-entrega" value="23/12" placeholder="Ej: 23/12">
+                </div>
+
+                <div class="form-group">
+                    <label for="hora-retiro">Hora de retiro *</label>
+                    <input type="text" id="hora-retiro" placeholder="Ej: 17:30 hs">
+                </div>
+
+                <div class="form-group full">
+                    <label for="monto-pagado">Monto pagado / seña ($)</label>
+                    <input type="number" id="monto-pagado" min="0" step="100" placeholder="Ej: 20000" oninput="actualizarResumenComanda()">
+                </div>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-line">
+                    <span>Total del pedido:</span>
+                    <strong id="comanda-total">$0</strong>
+                </div>
+                <div class="summary-line">
+                    <span>Pagó:</span>
+                    <strong id="comanda-pagado">$0</strong>
+                </div>
+                <div class="summary-line saldo" id="comanda-saldo-row">
+                    <span>Resta pagar:</span>
+                    <strong id="comanda-saldo">$0</strong>
+                </div>
+            </div>
+
+            <div class="cart-actions">
+                <button type="button" class="btn-secondary" onclick="vaciarComanda()">Limpiar</button>
+                <button type="button" class="btn-primary" onclick="guardarEImprimirPedido()">
+                    <i class="fa-solid fa-print"></i> Guardar y Ticket
+                </button>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- VISTA 2: PENDIENTES -->
+<section id="vista-pendientes" class="container pendientes-wrap" style="display:none;">
+    <div class="section-header">
+        <span class="sub-title">CONTROL DE SEÑAS Y SALDOS</span>
+        <h2>Pendientes</h2>
+        <p>Registrá pagos adicionales para descontar del saldo y reimprimí tickets cuando quieras</p>
+    </div>
+
+    <div class="pendientes-toolbar">
+        <div class="filter-pills">
+            <button type="button" class="tab-btn active-cat" id="filtro-todos" onclick="setFiltroPendientes('todos')">Todos</button>
+            <button type="button" class="tab-btn" id="filtro-con-saldo" onclick="setFiltroPendientes('con-saldo')">Con saldo pendiente</button>
+            <button type="button" class="tab-btn" id="filtro-saldados" onclick="setFiltroPendientes('saldados')">Saldados</button>
+        </div>
+        <input type="text" id="buscar-cliente" placeholder="Buscar cliente..." oninput="renderPendientes()"
+               style="padding:8px 12px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-card); color:var(--text-white); font-family:var(--font-main); font-size:0.84rem;">
+    </div>
+
+    <div id="lista-pendientes"></div>
+</section>
+
+<!-- ÁREA DE IMPRESIÓN DE TICKET -->
+<div id="ticket-print-area" class="ticket-print-area"></div>
+
+<script>
+const STORAGE_KEY = "mycfoods_navidad_pedidos_v1";
+const CAT_MANUAL = "__manual__";
+
+// Menú Navideño individual (empanadas unitarias $2.700 y presentaciones 1/2 kg / 1 kg separadas)
+const MENU_NAVIDENO = [
+    // Entradas
+    { categoria: "Entradas", nombre: "Lengua a la vinagreta", formato: "1/2 kg", precio: 15000 },
+    { categoria: "Entradas", nombre: "Lengua a la vinagreta", formato: "1 kg", precio: 28000 },
+    { categoria: "Entradas", nombre: "Vitel toné tradicional", formato: "1/2 kg", precio: 25000 },
+    { categoria: "Entradas", nombre: "Vitel toné tradicional", formato: "1 kg", precio: 47000 },
+    { categoria: "Entradas", nombre: "Pollo a la vinagreta", formato: "1/2 kg", precio: 13500 },
+    { categoria: "Entradas", nombre: "Pollo a la vinagreta", formato: "1 kg", precio: 25000 },
+
+    // Piononos (unidad 600-700 g)
+    { categoria: "Piononos", nombre: "Pionono Jamón cocido", formato: "Unidad (600–700 g)", precio: 25000 },
+    { categoria: "Piononos", nombre: "Pionono Jamón crudo", formato: "Unidad (600–700 g)", precio: 25000 },
+    { categoria: "Piononos", nombre: "Pionono Atún", formato: "Unidad (600–700 g)", precio: 21500 },
+    { categoria: "Piononos", nombre: "Pionono Primavera", formato: "Unidad (600–700 g)", precio: 21500 },
+
+    // Empanadas individuales ($2.700 c/u)
+    { categoria: "Empanadas", nombre: "Empanada Bondiola braseada", formato: "Unidad", precio: 2700 },
+    { categoria: "Empanadas", nombre: "Empanada Osobuco braseado", formato: "Unidad", precio: 2700 },
+    { categoria: "Empanadas", nombre: "Empanada Carne cortada a cuchillo", formato: "Unidad", precio: 2700 },
+
+    // Platos Principales
+    { categoria: "Principales", nombre: "Matambre arrollado de carne", formato: "1/2 kg", precio: 25000 },
+    { categoria: "Principales", nombre: "Matambre arrollado de carne", formato: "1 kg", precio: 48000 },
+    { categoria: "Principales", nombre: "Matambre arrollado de pollo", formato: "1/2 kg", precio: 17500 },
+    { categoria: "Principales", nombre: "Matambre arrollado de pollo", formato: "1 kg", precio: 33500 },
+    { categoria: "Principales", nombre: "Pollo relleno deshuesado", formato: "1 kg", precio: 32000 },
+    { categoria: "Principales", nombre: "Pollo relleno deshuesado", formato: "Pieza aprox. 1,8–2 kg", precio: 65000 },
+    { categoria: "Principales", nombre: "Carré de cerdo relleno", formato: "1 kg", precio: 34000 },
+    { categoria: "Principales", nombre: "Carré de cerdo relleno", formato: "Pieza aprox. 1,6 kg", precio: 60000 },
+
+    // Ensaladas y Guarniciones (bandeja 1/2 kg $10.000)
+    { categoria: "Ensaladas", nombre: "Ensalada rusa", formato: "Bandeja 1/2 kg", precio: 10000 },
+    { categoria: "Ensaladas", nombre: "Ensalada Waldorf", formato: "Bandeja 1/2 kg", precio: 10000 },
+    { categoria: "Ensaladas", nombre: "Papines al horno", formato: "Bandeja 1/2 kg", precio: 10000 },
+    { categoria: "Ensaladas", nombre: "Kabutia asada con tomillo", formato: "Bandeja 1/2 kg", precio: 10000 },
+    { categoria: "Ensaladas", nombre: "Boniato asado y alioli", formato: "Bandeja 1/2 kg", precio: 10000 },
+    { categoria: "Ensaladas", nombre: "Ensalada fresca gourmet", formato: "Bandeja 1/2 kg", precio: 10000 }
+];
+
+let carrito = [];
+let categoriaActiva = MENU_NAVIDENO[0].categoria;
+let filtroPendientes = "todos";
+let productosVistaActual = [];
+
+function formatoPesos(num) {
+    return "$" + Math.round(Number(num) || 0).toLocaleString("es-AR");
+}
+
+function escaparHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function cargarPedidos() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+function guardarPedidos(lista) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    actualizarBadgePendientes();
+}
+
+function actualizarBadgePendientes() {
+    const pedidos = cargarPedidos();
+    const conSaldo = pedidos.filter(p => (p.total - p.pagado) > 0).length;
+    const badge = document.getElementById("badge-pendientes");
+    if (badge) badge.textContent = conSaldo;
+}
+
+function cambiarVista(vista) {
+    const esPedidos = vista === "pedidos";
+    document.getElementById("vista-pedidos").style.display = esPedidos ? "block" : "none";
+    document.getElementById("vista-pendientes").style.display = esPedidos ? "none" : "block";
+    document.getElementById("tab-btn-pedidos").classList.toggle("active", esPedidos);
+    document.getElementById("tab-btn-pendientes").classList.toggle("active", !esPedidos);
+
+    if (!esPedidos) {
+        renderPendientes();
+    }
+}
+
+function renderCategoriasYMenu() {
+    const categorias = [];
+    MENU_NAVIDENO.forEach(item => {
+        if (!categorias.includes(item.categoria)) categorias.push(item.categoria);
+    });
+
+    const tabsEl = document.getElementById("tabs-categorias");
+    tabsEl.innerHTML = categorias.map(cat => {
+        const active = cat === categoriaActiva ? "active-cat" : "";
+        return `<button type="button" class="tab-btn ${active}" onclick="seleccionarCategoria('${escaparHtml(cat)}')">${escaparHtml(cat)}</button>`;
+    }).join("") + `
+        <button type="button" class="tab-btn tab-manual ${categoriaActiva === CAT_MANUAL ? "active-cat" : ""}" onclick="seleccionarCategoria('${CAT_MANUAL}')">
+            <i class="fa-solid fa-pen"></i> Cargar a mano
+        </button>
+    `;
+
+    const gridEl = document.getElementById("grid-productos");
+    if (categoriaActiva === CAT_MANUAL) {
+        productosVistaActual = [];
+        gridEl.innerHTML = `
+            <div class="manual-box">
+                <div class="manual-title">Ingresá un producto y su precio a mano para sumarlo de a 1 al pedido:</div>
+                <input type="text" id="manual-name" maxlength="80" placeholder="Nombre del producto (ej: Matambre extra / 1 kg)" onkeydown="if(event.key==='Enter') agregarManual()">
+                <input type="number" id="manual-price" min="1" step="100" placeholder="Precio $" onkeydown="if(event.key==='Enter') agregarManual()">
+                <button type="button" class="manual-btn" onclick="agregarManual()">
+                    <i class="fa-solid fa-plus"></i> Agregar ítem al pedido
+                </button>
+            </div>
+        `;
+        return;
+    }
+
+    productosVistaActual = MENU_NAVIDENO.filter(p => p.categoria === categoriaActiva);
+    gridEl.innerHTML = productosVistaActual.map((p, idx) => `
+        <button type="button" class="menu-item-btn" data-idx="${idx}" onclick="tocarItemMenu(${idx}, this)">
+            <span class="menu-item-badge" hidden></span>
+            <span class="menu-item-name">${escaparHtml(p.nombre)}</span>
+            <span class="menu-item-format">${escaparHtml(p.formato)}</span>
+            <span class="menu-item-price">${formatoPesos(p.precio)}</span>
+        </button>
+    `).join("");
+
+    actualizarBadges();
+}
+
+function seleccionarCategoria(cat) {
+    categoriaActiva = cat;
+    renderCategoriasYMenu();
+}
+
+function tocarItemMenu(idx, btn) {
+    const prod = productosVistaActual[idx];
+    if (!prod) return;
+    agregarItemCarrito(prod.nombre, prod.formato, prod.precio, 1);
+    if (btn) {
+        btn.classList.add("just-added");
+        setTimeout(() => btn.classList.remove("just-added"), 150);
+    }
+}
+
+function agregarManual() {
+    const nameInput = document.getElementById("manual-name");
+    const priceInput = document.getElementById("manual-price");
+    const nombre = (nameInput.value || "").trim();
+    const precio = Number(priceInput.value);
+
+    if (!nombre) {
+        alert("Ingresá el nombre del producto.");
+        nameInput.focus();
+        return;
+    }
+    if (!precio || precio <= 0) {
+        alert("Ingresá un precio válido.");
+        priceInput.focus();
+        return;
+    }
+
+    agregarItemCarrito(nombre, "Manual", precio, 1);
+    nameInput.value = "";
+    priceInput.value = "";
+    nameInput.focus();
+}
+
+function agregarItemCarrito(nombre, formato, precio, cantidad = 1) {
+    const existente = carrito.find(it => it.nombre === nombre && it.formato === formato && it.precio === precio);
+    if (existente) {
+        existente.cantidad += cantidad;
+    } else {
+        carrito.push({ nombre, formato, precio: Number(precio), cantidad });
+    }
+    renderCarrito();
+}
+
+function cambiarCantidadCarrito(index, delta) {
+    if (!carrito[index]) return;
+    carrito[index].cantidad += delta;
+    if (carrito[index].cantidad <= 0) {
+        carrito.splice(index, 1);
+    }
+    renderCarrito();
+}
+
+function vaciarComanda() {
+    carrito = [];
+    document.getElementById("cliente-nombre").value = "";
+    document.getElementById("hora-retiro").value = "";
+    document.getElementById("monto-pagado").value = "";
+    renderCarrito();
+}
+
+function actualizarBadges() {
+    document.querySelectorAll(".menu-item-btn").forEach(btn => {
+        const prod = productosVistaActual[Number(btn.dataset.idx)];
+        const badge = btn.querySelector(".menu-item-badge");
+        if (!prod || !badge) return;
+        const found = carrito.find(it => it.nombre === prod.nombre && it.formato === prod.formato && it.precio === prod.precio);
+        const cant = found ? found.cantidad : 0;
+        if (cant > 0) {
+            badge.textContent = cant;
+            badge.hidden = false;
+        } else {
+            badge.hidden = true;
+        }
+    });
+}
+
+function calcularTotalCarrito() {
+    return carrito.reduce((acc, it) => acc + (it.precio * it.cantidad), 0);
+}
+
+function renderCarrito() {
+    actualizarBadges();
+    const listEl = document.getElementById("cart-items");
+
+    if (carrito.length === 0) {
+        listEl.innerHTML = `<p class="empty-msg">Todavía no cargaste productos.</p>`;
+    } else {
+        listEl.innerHTML = carrito.map((it, idx) => `
+            <div class="cart-item-row">
+                <div class="cart-item-info">
+                    <strong>${escaparHtml(it.nombre)}</strong>
+                    <span>${escaparHtml(it.formato)} · ${formatoPesos(it.precio)} c/u = <b>${formatoPesos(it.precio * it.cantidad)}</b></span>
+                </div>
+                <div class="cart-item-controls">
+                    <button type="button" class="btn-qty" onclick="cambiarCantidadCarrito(${idx}, -1)">-</button>
+                    <span style="font-size:0.84rem; font-weight:700; min-width:18px; text-align:center;">${it.cantidad}</span>
+                    <button type="button" class="btn-qty" onclick="cambiarCantidadCarrito(${idx}, 1)">+</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    actualizarResumenComanda();
+}
+
+function actualizarResumenComanda() {
+    const total = calcularTotalCarrito();
+    const pagadoRaw = Number(document.getElementById("monto-pagado").value) || 0;
+    const pagado = Math.max(0, Math.min(pagadoRaw, total));
+    const saldo = Math.max(0, total - pagado);
+
+    document.getElementById("comanda-total").textContent = formatoPesos(total);
+    document.getElementById("comanda-pagado").textContent = formatoPesos(pagado);
+
+    const saldoEl = document.getElementById("comanda-saldo");
+    const saldoRow = document.getElementById("comanda-saldo-row");
+    saldoEl.textContent = formatoPesos(saldo);
+
+    if (total > 0 && saldo === 0) {
+        saldoRow.className = "summary-line pagado-ok";
+        saldoRow.innerHTML = `<span>Estado:</span><strong>SALDADO</strong>`;
+    } else {
+        saldoRow.className = "summary-line saldo";
+        saldoRow.innerHTML = `<span>Resta pagar:</span><strong id="comanda-saldo">${formatoPesos(saldo)}</strong>`;
+    }
+}
+
+function guardarEImprimirPedido() {
+    const cliente = (document.getElementById("cliente-nombre").value || "").trim();
+    const fechaEntrega = (document.getElementById("fecha-entrega").value || "").trim() || "23/12";
+    const horaRetiro = (document.getElementById("hora-retiro").value || "").trim();
+    const pagadoInput = Number(document.getElementById("monto-pagado").value) || 0;
+
+    if (carrito.length === 0) {
+        alert("Agregá al menos un producto al pedido.");
+        return;
+    }
+    if (!cliente) {
+        alert("Ingresá el nombre del cliente.");
+        document.getElementById("cliente-nombre").focus();
+        return;
+    }
+
+    const total = calcularTotalCarrito();
+    const pagado = Math.max(0, Math.min(pagadoInput, total));
+
+    const nuevoPedido = {
+        id: "PED-" + Date.now(),
+        cliente,
+        fechaEntrega,
+        horaRetiro,
+        items: carrito.map(i => ({ ...i })),
+        total,
+        pagado,
+        creadoEn: new Date().toISOString()
+    };
+
+    const pedidos = cargarPedidos();
+    pedidos.unshift(nuevoPedido);
+    guardarPedidos(pedidos);
+
+    imprimirTicketPedido(nuevoPedido);
+    vaciarComanda();
+}
+
+function setFiltroPendientes(filtro) {
+    filtroPendientes = filtro;
+    ["todos", "con-saldo", "saldados"].forEach(f => {
+        document.getElementById("filtro-" + f).classList.toggle("active-cat", f === filtro);
+    });
+    renderPendientes();
+}
+
+function renderPendientes() {
+    const listaEl = document.getElementById("lista-pendientes");
+    const busqueda = (document.getElementById("buscar-cliente").value || "").trim().toLowerCase();
+    const pedidos = cargarPedidos();
+
+    const filtrados = pedidos.filter(p => {
+        const saldo = Math.max(0, p.total - p.pagado);
+        if (filtroPendientes === "con-saldo" && saldo <= 0) return false;
+        if (filtroPendientes === "saldados" && saldo > 0) return false;
+        if (busqueda && !p.cliente.toLowerCase().includes(busqueda)) return false;
+        return true;
+    });
+
+    if (filtrados.length === 0) {
+        listaEl.innerHTML = `<p class="empty-msg">No hay pedidos para mostrar en este filtro.</p>`;
+        return;
+    }
+
+    listaEl.innerHTML = filtrados.map(p => {
+        const saldo = Math.max(0, p.total - p.pagado);
+        const saldado = saldo === 0;
+        const retiroTexto = `${p.fechaEntrega}${p.horaRetiro ? " " + p.horaRetiro : ""}`;
+
+        return `
+            <div class="pedido-card">
+                <div class="pedido-card-top">
+                    <div>
+                        <div class="pedido-cliente">${escaparHtml(p.cliente)}</div>
+                        <div class="pedido-meta"><i class="fa-regular fa-clock"></i> Retira: ${escaparHtml(retiroTexto)}</div>
+                    </div>
+                    <span class="estado-pill ${saldado ? "estado-saldado" : "estado-pendiente"}">
+                        ${saldado ? "Saldado" : "Saldo pendiente: " + formatoPesos(saldo)}
+                    </span>
+                </div>
+
+                <ul class="pedido-items">
+                    ${p.items.map(it => `
+                        <li>
+                            <span>${it.cantidad} x ${escaparHtml(it.nombre)} (${escaparHtml(it.formato)})</span>
+                            <strong>${formatoPesos(it.precio * it.cantidad)}</strong>
+                        </li>
+                    `).join("")}
+                </ul>
+
+                <div class="pedido-finanzas">
+                    <div><span>Total</span><strong>${formatoPesos(p.total)}</strong></div>
+                    <div><span>Pagó</span><strong>${formatoPesos(p.pagado)}</strong></div>
+                    <div><span>Resta pagar</span><strong style="color:${saldado ? "var(--success)" : "var(--accent)"}">${formatoPesos(saldo)}</strong></div>
+                </div>
+
+                <div class="abono-form">
+                    ${!saldado ? `
+                        <input type="number" id="abono-${p.id}" min="1" max="${saldo}" step="100" placeholder="Sumar pago $">
+                        <button type="button" class="btn-abonar" onclick="registrarPagoAdicional('${p.id}')">
+                            <i class="fa-solid fa-cash-register"></i> descontar pago
+                        </button>
+                    ` : ""}
+                    <button type="button" class="btn-print" onclick="reimprimirPorId('${p.id}')">
+                        <i class="fa-solid fa-print"></i> Imprimir ticket
+                    </button>
+                    <button type="button" class="btn-delete" onclick="eliminarPedido('${p.id}')">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function registrarPagoAdicional(id) {
+    const input = document.getElementById("abono-" + id);
+    const monto = Number(input && input.value);
+    if (!monto || monto <= 0) {
+        alert("Ingresá un monto de pago válido.");
+        if (input) input.focus();
+        return;
+    }
+
+    const pedidos = cargarPedidos();
+    const idx = pedidos.findIndex(p => p.id === id);
+    if (idx === -1) return;
+
+    const saldoActual = Math.max(0, pedidos[idx].total - pedidos[idx].pagado);
+    const aplicado = Math.min(monto, saldoActual);
+    pedidos[idx].pagado += aplicado;
+
+    guardarPedidos(pedidos);
+    renderPendientes();
+}
+
+function eliminarPedido(id) {
+    if (!confirm("¿Eliminar este pedido guardado?")) return;
+    const pedidos = cargarPedidos().filter(p => p.id !== id);
+    guardarPedidos(pedidos);
+    renderPendientes();
+}
+
+function reimprimirPorId(id) {
+    const pedido = cargarPedidos().find(p => p.id === id);
+    if (pedido) imprimirTicketPedido(pedido);
+}
+
+function imprimirTicketPedido(p) {
+    const saldo = Math.max(0, p.total - p.pagado);
+    const retiroTexto = `${p.fechaEntrega}${p.horaRetiro ? " " + p.horaRetiro : ""}`;
+    const ticketEl = document.getElementById("ticket-print-area");
+
+    ticketEl.innerHTML = `
+        <div style="font-weight:bold; font-size:15px; margin-bottom:6px;">${escaparHtml(p.cliente)}</div>
+        ${p.items.map(it => `
+            <div>${it.cantidad} ${escaparHtml(it.formato)} ${escaparHtml(it.nombre)}</div>
+        `).join("")}
+        <br>
+        <div>Pago ${formatoPesos(p.pagado)}</div>
+        <div>Resta pagar ${formatoPesos(saldo)}</div>
+        <div>Retira ${escaparHtml(retiroTexto)}</div>
+    `;
+
+    window.print();
+}
+
+// Inicialización
+renderCategoriasYMenu();
+renderCarrito();
+actualizarBadgePendientes();
+</script>
+</body>
+</html>
