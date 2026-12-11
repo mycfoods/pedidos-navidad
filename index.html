@@ -113,11 +113,6 @@
             font-weight: 800;
         }
 
-        .nav-tab-btn.active .badge-count {
-            background: var(--bg-main);
-            color: var(--accent);
-        }
-
         /* Header */
         .section-header {
             text-align: center;
@@ -722,7 +717,7 @@
     <div class="section-header">
         <span class="sub-title">ESPECIAL FIESTAS · SABORES PARA COMPARTIR</span>
         <h2>Menú Navideño</h2>
-        <p>Tocá cada ítem para sumar de a 1 · Precios por presentación separados</p>
+        <p>Tocá cada ítem para sumar de a 1 · Precios en pesos por presentación separados</p>
     </div>
 
     <div class="pos-layout">
@@ -815,7 +810,7 @@
 const STORAGE_KEY = "mycfoods_navidad_pedidos_v1";
 const CAT_MANUAL = "__manual__";
 
-// Menú Navideño individual (empanadas unitarias $2.700 y presentaciones 1/2 kg / 1 kg separadas)
+// Menú Navideño en pesos argentinos: empanadas individuales ($2.700) y presentaciones 1/2 kg / 1 kg separadas
 const MENU_NAVIDENO = [
     // Entradas
     { categoria: "Entradas", nombre: "Lengua a la vinagreta", formato: "1/2 kg", precio: 15000 },
@@ -927,7 +922,7 @@ function renderCategoriasYMenu() {
         productosVistaActual = [];
         gridEl.innerHTML = `
             <div class="manual-box">
-                <div class="manual-title">Ingresá un producto y su precio a mano para sumarlo de a 1 al pedido:</div>
+                <div class="manual-title">Ingresá un producto y su precio en pesos ($) a mano para sumarlo de a 1 al pedido:</div>
                 <input type="text" id="manual-name" maxlength="80" placeholder="Nombre del producto (ej: Matambre extra / 1 kg)" onkeydown="if(event.key==='Enter') agregarManual()">
                 <input type="number" id="manual-price" min="1" step="100" placeholder="Precio $" onkeydown="if(event.key==='Enter') agregarManual()">
                 <button type="button" class="manual-btn" onclick="agregarManual()">
@@ -978,7 +973,7 @@ function agregarManual() {
         return;
     }
     if (!precio || precio <= 0) {
-        alert("Ingresá un precio válido.");
+        alert("Ingresá un precio válido en pesos.");
         priceInput.focus();
         return;
     }
@@ -1183,7 +1178,7 @@ function renderPendientes() {
                     ${!saldado ? `
                         <input type="number" id="abono-${p.id}" min="1" max="${saldo}" step="100" placeholder="Sumar pago $">
                         <button type="button" class="btn-abonar" onclick="registrarPagoAdicional('${p.id}')">
-                            <i class="fa-solid fa-cash-register"></i> descontar pago
+                            <i class="fa-solid fa-cash-register"></i> Descontar pago
                         </button>
                     ` : ""}
                     <button type="button" class="btn-print" onclick="reimprimirPorId('${p.id}')">
@@ -1202,7 +1197,7 @@ function registrarPagoAdicional(id) {
     const input = document.getElementById("abono-" + id);
     const monto = Number(input && input.value);
     if (!monto || monto <= 0) {
-        alert("Ingresá un monto de pago válido.");
+        alert("Ingresá un monto de pago válido en pesos.");
         if (input) input.focus();
         return;
     }
